@@ -1,0 +1,789 @@
+node js is runtime environment for js.
+how it was made:it was made on v8 engine. v8 was made for google to run js smoothy.
+they took v8 from the chrome and made it a seperate so they they can run js away from the official one. that is our own server.
+
+
+download node.js from chrome.
+LTS(long term support)- used in actual function. can be used for long term support
+
+next in vs
+created a file index.js
+console.log("hellow world")
+on terminal
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> node index.js
+hellow world
+
+deleted all the file 
+start
+runned the command 
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> npm init -y
+Wrote to C:\Users\kapil\Videos\Movies\Desktop\Backend\package.json:
+
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
+
+package.json file is created with the above following content. it is similiar to ingredient part of an icecream. i.e. name, and most imp dependencies(what code it holds etc....). 
+
+node module: it is like a battery for a torch. it will not work if the battery is removed.
+ 
+package.json hold the info. of the node modules, while node module is the one which actually holds the information.
+package is module. it is a reusable code which was created by some one.
+npmjs.com where packages are available.
+
+package-lock.json: it is for the system to know.(no need to hold much info.)
+package.json is the basic information module for the user to know.(it should be deleted, even node module can be deleted, it can gained back by using command node i.)
+
+ctrl + j to open the terminal which u were working.
+
+next creating our own server.
+
+in index.js
+to create a server we need to require a package http. it is be stored in a const http 
+// const http = require('http')
+the http package comes with the node, when u download it.
+**`const http = require('http');` — simple explanation**
+
+* `require('http')` **imports Node.js’s built-in HTTP module**, which gives your code the ability to create an HTTP server.
+* It is **needed** so your program can receive requests (from a browser or app) and send back responses.
+* A **server** is a program that **runs continuously, listens on a port, and responds to client requests** by providing data, pages, or services.
+
+
+now we create a server by:
+//const server = http.createServer((req,res)=>{
+    res.end('hello world')
+})
+
+createServer is a method which retruns a instance of a server. whenever u call it http create a server. remember it creates not run.
+it ask for a callback which has req and res which stands for request and response.
+res.end('hello world') will return hello world in reponse to req.
+
+to run the server.
+//server.listen(3000)
+listen is used to run the server while server is the variable name given.3000 is the port(port refers to the gate of school or college where student pass. similarly the laptop has gates/ports where data passes.)
+
+u can now run the file and the go to localhost:3000 on your chrome browser.
+
+Routing
+how routing is done??
+//const http = require('http');
+
+const server = http.createServer((req,res)=>{
+    console.log(req.url)
+    res.end('hello world')
+})
+
+server.listen(3000)
+ 
+first we clear the server. then we run the server again. that time only on the browser it was showing hello world. , but now we have / on our terminal too.. 
+what does the / represent??
+/about, /profile are called as the route. by default its /
+url tell the route whixh its currently running.
+const http = require('http');
+
+const server = http.createServer((req,res)=>{
+    if (res.url == "/about"){
+        res.end("the about page")
+    }
+    if (res.url == "/climate"){
+        res.end("the climate page")
+    }
+})
+
+server.listen(3000)
+
+next since we have again  and again have to run the server after the changes made we use nodemon.
+
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> npx nodemon index.js
+Need to install the following packages:
+nodemon@3.1.11
+Ok to proceed? (y) y
+
+[nodemon] 3.1.11
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node index.js`
+
+this helps to track the changes in real time.
+
+now we come to express
+through the methods we have done till now we can create servers but its not the prodution method. so now we use express to do that in a better way. it helps to create express and routes. 
+
+its a package which needs to be installed.
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> npm i express
+
+added 65 packages, and audited 66 packages in 33s
+
+22 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+u will find the package in the package.json file
+"dependencies": {
+    "express": "^5.2.1"
+  }
+
+in index.js
+const express= require('express')
+const app = express();
+in this line the express (by default is a closed box with various tools inside it.). then when u call it the box is opened. the tools are stored in a variable named app. whenever we need to use something from the app (suppose a drill (we are considering it like a mecahnical tool box for now ) we will call it by using app.drill)
+
+it has a tool called get. get is generally used for creating a route(like /about, / , etc...)
+app.get('/',(req,res)=>{
+    res.send('hello world')
+})
+app.listen (3000)
+
+we need not create a server beacuse it express creates it autimatically.
+express by default at the back uses http only with a bit of modifiaction which gives the felling of a framework.
+
+
+how to render html with express(It means sending an HTML page as a response from your server so the browser can display it.)
+for that we need to setup view engine.we are going to use ejs.
+
+to use first we have to download it :
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> npm i ejs 
+
+added 8 packages, and audited 74 packages in 42s
+
+22 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+to use
+app.set('view engine', 'ejs')
+
+we create a folder views and make a file named index.ejs.
+(**`.ejs` is used because it allows writing HTML with embedded JavaScript, so Express can inject dynamic data into the page before sending it to the browser**)
+code inside it as to be ejs only 
+
+then instead of send or end keyword we use render
+
+in index.js
+const express= require('express')
+
+const app = express();
+
+app.set('view engine', 'ejs')
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req,res)=>{
+    res.send('hello about')
+})
+
+app.listen(3000)
+
+in index.ejs
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>hello world</h1>
+    <small>hello world</small>
+</body>
+</html>
+
+
+middle wares(imp)
+
+suppose there is route (like /), whenever there is a req which is passed to a server, before going it has to go through a function.this function is middle ware
+
+app.use((req,res,next)=>{
+    console.log("this is middleware")
+
+    return next()
+})
+
+use is used for implementing middleware. there are 3 parameter(request,response,next).
+
+types of middleware:
+1.built-in middle ware
+2.custom middle ware
+3.third party middle ware (need to installed from npm)(go to morgan)
+
+learnt third party just didnt took notes 
+ended at 57 minute
+
+
+
+form controls(to get the data from the frontend to server to use it further)
+if u want to get any data or send any data from frontend to backend u need to use a route key.
+ 
+made changes for index.js
+const express= require('express')
+
+const app = express();
+
+app.set('view engine', 'ejs')
+
+// This route listens for GET requests on '/get-form-data'
+app.get('/get-form-data', (req, res) => {
+
+    // req.query contains data sent through the URL (query parameters)
+    // Example URL: /get-form-data?name=Rahul&age=21
+    // req.query will be: { name: 'Rahul', age: '21' }
+    console.log(req.query);
+
+    // Sends a response back to the browser
+    res.send('data received');
+});
+
+app.listen(3000)
+
+in index.ejs
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <form action="/get-form-data">
+    <input type="text" placeholder="enter username" >
+    <input type="text" placeholder="enter email">
+    <input type="text" placeholder="enter password">
+    <button>Submit Form</button>
+   </form>
+</body>
+</html>
+
+after we run it the data is reached but is comes as empty.the data which is sent to server has to have give name at the input field.
+
+after changing
+    <input type="text" placeholder="enter username" name="Username">
+    <input type="text" placeholder="enter email" name="Email">
+    <input type="text" placeholder="enter password" name="Password">
+
+    u will see the details just like this in the terminal.
+    [Object: null prototype] {
+  Username: 'pranav',
+  Email: 'pranavdabholker@gmail.com',
+  Password: 'eccvbrvir'
+}
+
+but still password is visible which not be happing.
+the route which we using is get route.
+but if we dont want to show the data at the url we use the POST route.
+
+
+GET method
+
+In GET, the frontend asks the backend for data.
+The backend sends the data back to the frontend.
+GET is mainly used when you want to see or read something, like loading a page, showing a list, or searching data.
+Any data sent from frontend is added to the URL, so it is visible.
+
+POST method
+
+In POST, the frontend sends data to the backend.
+The backend receives the data and stores or processes it.
+POST is used when you submit something, like a login form, signup form, or saving data.
+The data is not shown in the URL, so it is safer.
+
+
+the issue with post with the post is that the data will not come in req.query (as in get) it will come in req.body
+
+remember: by default the form hits the GET route only.we need to make changes in the form to make it hit the POST route
+
+chanes in index.ejs
+<body>
+   <form action="/get-form-data" method="post">
+    <input type="text" placeholder="enter username" name="Username" >
+    <input type="text" placeholder="enter email" name="Email">
+    <input type="text" placeholder="enter password" name="Password">
+    <button>Submit Form</button>
+</body>
+
+in index.js
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+after running these... the terminal wil show undefined. reason express cannot read POST data by default.we need to 2 middleware
+they are:(built-in middlewares)
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+how to link css
+created a folder public where i kept i file index.css
+in index.js
+app.use(express.static("public"))
+
+how to link js
+index.js file in public folder
+
+MongoDB
+installed MongoDB from packages -> community // to store the data.
+MongoDB from packages -> compass // to visualize the data.
+add C:\Program Files\MongoDB\Server\8.2\bin to path 
+to check 
+
+Microsoft Windows [Version 10.0.26200.6899]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\kapil>mongod --version
+db version v8.2.3
+Build Info: {
+    "version": "8.2.3",
+    "gitVersion": "36f41c9c30a2f13f834d033ba03c3463c891fb01",
+    "modules": [],
+    "allocator": "tcmalloc-gperf",
+    "environment": {
+        "distmod": "windows"
+    }
+}
+
+C:\Users\kapil>sc query MongoDB
+
+SERVICE_NAME: MongoDB
+        TYPE               : 10  WIN32_OWN_PROCESS
+        STATE              : 4  RUNNING
+                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_PRESHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+C:\Users\kapil>mongosh
+Current Mongosh Log ID: 6975391e5fc716b3bf628c9f
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.6.0
+Using MongoDB:          8.2.3
+Using Mongosh:          2.6.0
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, anonymous usage data is collected and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+------
+   The server generated these startup warnings when booting
+   2026-01-23T10:44:50.366+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+
+then inside mongo compass
+click add new connection and then connect option
+
+in terminal 
+install mongoose
+PS C:\Users\kapil\Videos\Movies\Desktop\Backend> npm i mongoose
+
+added 17 packages, and audited 91 packages in 44s
+
+23 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+make a folder models 
+inside it make a file user.js to build a schema
+schema:- 
+
+in user.js
+const mongoose= require('mongoose')
+
+const userSchema = new mongoose.Schema({
+    userName:String,
+    email:String,
+    password:String,
+    age: Number,
+    gender:{
+        type:String,
+        enum:['male', 'female']
+    }
+})
+
+for now we consider:
+const mongoose= require('mongoose')
+
+const userSchema = new mongoose.Schema({
+    userName:String,
+    email:String,
+    password:String,
+})
+
+const userModel = mongoose.model('user', userSchema)
+
+module.exports = userModel
+
+then we import it in app.js file 
+const userModel = require('./models/user');
+
+after that we create a folder config 
+and it has a file named db.js
+
+what is database : it is where the actuall data is being stored.
+
+in db file
+// Import mongoose library to work with MongoDB
+const mongoose = require('mongoose');
+
+// Connect to MongoDB database named "Backend"
+// 127.0.0.1 = localhost (your own computer)
+// 27017 = default MongoDB port
+const connection = mongoose.connect('mongodb://127.0.0.1:27017/Backend')
+
+  // This runs if the database connection is successful
+  .then(() => {
+      console.log('Connected to the database');
+  })
+
+  // This runs if there is any error while connecting
+  .catch((err) => {
+      console.error('Database connection error:', err);
+  });
+
+// Export the connection so it can be used in other files
+module.exports = connection;
+
+then in app.js import it
+const dbConnection = require('./config/db')
+
+after u run it may show like morgan is not present so install it 
+npm i morgan
+
+then run it again it will show:
+db is conected in the terminal.
+and u will Backend in the mongo compass.
+
+we are going to follow the following follow
+1. we are going to take the data from the frontend (through the form).
+2.we will take the data to the server and will create the user finally.
+
+for that we add we link a register content in app.js
+
+in app.js
+const express= require('express')
+const app = express();
+const userModel = require('./models/user');
+const dbConnection = require('./config/db');
+
+app.set('view engine', 'ejs')
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"))
+
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req, res) => {
+    res.send('hello about')
+})
+
+app.get('/profile', (req, res) => {
+    res.send('Profile Page')
+})
+
+app.post('/register',(req,res)=>{
+    console.log(req.body)
+    res.send('user register')
+})
+
+app.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+app.listen(3000)
+
+and the we create a file names register.ejs in views folder
+
+in register.ejs
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/register" method="post">
+        <input type="text" name="username" placeholder="enter username">
+        <input type="text" name="email" placeholder="enter emial">
+        <input type="text" name="password" placeholder="enter password">
+        <button>Register User</button>
+    </form>
+</body>
+</html>
+
+
+after this we change the following:
+in app.js
+const express= require('express')
+const app = express();
+const userModel = require('./models/user');
+const dbConnection = require('./config/db');
+
+app.set('view engine', 'ejs')
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"))
+
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req, res) => {
+    res.send('hello about')
+})
+
+app.get('/profile', (req, res) => {
+    res.send('Profile Page')
+})
+
+app.post('/register',async(req,res)=>{
+    const {username, email, password } =req.body // this we use to store the req into the varaible for creating the user by the data comming fron frontend. to perform any u require userModel. which is being taken.
+    await userModel.create({
+        userName: username,   the varaible is from user.js:register.ejs
+        email: email,
+        password: password
+    }
+    )
+    res.send('user Registered')
+})
+
+app.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+app.listen(3000)
+
+after u run and add the data the user is is being registered in the mongodb compass(reload it).
+
+after u reload u get 2 more other then the data we provided that is the id and v which is created by the mongoose.
+1. id is to make it unique.
+2. v (version) is to know of how many times it is updated.
+
+next are the CRUD operation(remember : to perform this u need to require userModel function.)
+
+C-> create
+R-> Read
+U-> update
+D-> deleted
+
+C-> create is already done.
+
+now next is read
+for that there are 2 methods.
+1. userModel.find()
+
+in app.js
+const express= require('express')
+const app = express();
+const userModel = require('./models/user');
+const dbConnection = require('./config/db');
+
+app.set('view engine', 'ejs')
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"))
+
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req, res) => {
+    res.send('hello about')
+})
+
+app.get('/profile', (req, res) => {
+    res.send('Profile Page')
+})
+
+ app.post('/register',async(req,res)=>{
+    const {username, email, password } =req.body // this we use to store the req into the varaible for creating the user by the data comming fron frontend. to perform any u require userModel. which is being taken.
+    const newUser= await userModel.create({
+        userName: username,
+        email: email,
+        password: password
+    }
+    )
+    res.send(newUser)
+})
+ app.get('/get-Users',(req,res)=>{  //here inside find(//u can write a condition). // suppose u give a condition to find which is not present it gives a empty array.
+    userModel.find().then((users)=>{
+        res.send(users)
+    })
+ })
+
+app.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+app.listen(3000)
+
+2.
+// findOne is a method which is used to return only if there exits more than one. is no condition is there it returns null in console.
+
+3. U->update
+for updateion we first need to find it and then update it.
+method: userModel.findOneAndUpdate
+
+in app.js
+const express= require('express')
+const app = express();
+const userModel = require('./models/user');
+const dbConnection = require('./config/db');
+
+app.set('view engine', 'ejs')
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"))
+
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req, res) => {
+    res.send('hello about')
+})
+
+app.get('/profile', (req, res) => {
+    res.send('Profile Page')
+})
+
+ app.post('/register',async(req,res)=>{
+    const {username, email, password } =req.body // this we use to store the req into the varaible for creating the user by the data comming fron frontend. to perform any u require userModel. which is being taken.
+    const newUser= await userModel.create({
+        userName: username,
+        email: email,
+        password: password
+    }
+    )
+    res.send(newUser)
+})
+ app.get('/get-Users',(req,res)=>{  //here inside find(//u can write a condition). // suppose u give a condition to find which is not present it gives a empty array.
+    userModel.find().then((users)=>{
+        res.send(users)
+    })
+ })
+
+app.get('/update-user',async(req,res)=>{
+    await userModel.findOneAndUpdate({
+        userName: 'dg',
+    },{
+        userName:'Pranav'
+    })
+    res.send("user Updated")
+})
+
+app.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+app.listen(3000)
+
+4. D-> deleted
+
+method user: userModel.findOneAndDelete
+
+const express= require('express')
+const app = express();
+const userModel = require('./models/user');
+const dbConnection = require('./config/db');
+
+app.set('view engine', 'ejs')
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"))
+
+app.post('/get-form-data', (req,res)=>{
+    console.log (req.body)
+    res.send('data received')
+})
+
+app.get('/', (req,res)=>{
+    res.render('index')
+})
+
+app.get('/about', (req, res) => {
+    res.send('hello about')
+})
+
+app.get('/profile', (req, res) => {
+    res.send('Profile Page')
+})
+
+ app.post('/register',async(req,res)=>{
+    const {username, email, password } =req.body // this we use to store the req into the varaible for creating the user by the data comming fron frontend. to perform any u require userModel. which is being taken.
+    const newUser= await userModel.create({
+        userName: username,
+        email: email,
+        password: password
+    }
+    )
+    res.send(newUser)
+})
+ app.get('/get-Users',(req,res)=>{  //here inside find(//u can write a condition). // suppose u give a condition to find which is not present it gives a empty array.
+    userModel.find().then((users)=>{
+        res.send(users)
+    })
+ })
+
+app.get('/update-user',async(req,res)=>{
+    await userModel.findOneAndUpdate({
+        userName: 'dg',
+    },{
+        userName:'Pranav'
+    })
+    res.send("user Updated")
+})
+
+app.get('/delete-user',async (req,res)=>{
+    await userModel.findOneAndDelete({
+        userName:"pooja"
+    })
+    res.send("user deleted")
+})
+app.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+app.listen(3000)
+
+
+started with the project named drive.
+
+
