@@ -1,0 +1,428 @@
+through terminal:
+
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm init -y
+Wrote to C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)\package.json:
+
+{
+  "name": "drive---(project)",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
+
+
+
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm install express
+
+added 65 packages, and audited 66 packages in 27s
+
+22 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i ejs
+
+added 8 packages, and audited 74 packages in 16s
+
+22 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+created an app.js file.
+const express =require('express');
+
+const app = express();
+
+app.get('/',(req,res)=>{
+    res.send('hello world')
+})
+
+app.listen(3000,()=>{
+    console.log('server is running on port 3000');
+})
+
+in package.json:
+{
+  "name": "drive-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start":"npx nodemon app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^5.2.1"
+  }
+}
+
+
+in terminal:
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm start
+
+> drive-project@1.0.0 start
+> npx nodemon app.js
+
+[nodemon] 3.1.11
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node app.js`
+server is running on port 3000
+
+
+now the server is being setup.
+
+now we setup view engine:
+
+created a file index.ejs in views folder:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+</body>
+</html>
+
+in app.js
+const express =require('express');
+
+const app = express();
+
+app.set('view engine','ejs')
+
+app.get('/',(req,res)=>{
+    res.render('index')
+})
+
+app.listen(3000,()=>{
+    console.log('server is running on port 3000');
+})
+
+now ejs is also setup
+
+noe we create a folder named routes:
+inside it we create a file name user.routes.js
+
+in user.routes.js:
+const express = require ('express')
+
+const router=  express.Router();
+
+router.get('/test', (req,res)=>{
+    res.send('user Test route')
+})
+
+module.exports= router;
+
+in app.js:
+const express =require('express');
+const app = express();
+
+const userRouter = require('./routes/user.routes')
+
+app.set('view engine','ejs')
+
+app.use('/user', userRouter)
+
+app.listen(3000,()=>{
+    console.log('server is running on port 3000');
+})
+
+now in user.routes.js:
+
+const express = require ('express')
+
+const router=  express.Router();
+
+router.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+module.exports= router;
+
+the we create a register.ejs in views:
+
+to make it fast we use taiwind and flowbite lib.
+we go to the official of tailwind -> docs-> play CDN. copy paste the first link and done.
+
+now got to flowbite.com -> get ssrted -> include usind cdn. copy pase first 2:
+1. after head
+2. before closing body tag.
+
+
+in register.ejs:
+<!doctype html>
+<html>
+  <head>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-800 h-screen w-screen flex items-center justify-center">
+    
+<form class="w-96" action="/user/register" method="post"> 
+    <div class=" grid gap-6 mb-6 md:grid-cols-2">
+        <div>
+            <label for="first_name" class="block mb-2.5 text-sm font-medium text-heading">UserName name</label>
+            <input type="text" id="user_name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="John" name="username" required />
+        </div>  
+    </div>
+    <div class="mb-6">
+        <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email address</label>
+        <input type="email" id="email" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="john.doe@company.com"name="email"  required />
+    </div> 
+    <div class="mb-6">
+        <label for="password" class="block mb-2.5 text-sm font-medium text-heading">Password</label>
+        <input type="password" id="password" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="•••••••••"name="password"  required />
+    </div> 
+    <button type="submit" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Submit</button>
+</form>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  </body>
+</html>
+
+then in user.routes.js:
+const express = require ('express')
+
+const router=  express.Router();
+
+router.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+router.post('/register',(req,res)=>{
+    console.log(req.body)
+    res.send('user registered')
+})
+
+module.exports= router;
+
+in app.js:
+const express =require('express');
+const app = express();
+
+const userRouter = require('./routes/user.routes')
+
+app.set('view engine','ejs')
+app.use(express.json())
+app.use(express.urlencoded({extented:true}))
+
+
+app.use('/user', userRouter)
+
+app.listen(3000,()=>{
+    console.log('server is running on port 3000');
+})
+
+
+now since the user can enter anything,as it doenot have any restriction. 
+we will use a package to handle it.
+
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i express-validator
+
+added 3 packages, and audited 77 packages in 12s
+
+22 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+in user.routes.js:
+const express = require ('express')
+const {body, validationResult} = require('express-validator');
+const router=  express.Router();
+
+router.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+router.post('/register',
+    body('email').trim().isEmail().isLength({min:11}),
+    body('password').trim().isLength({min:5}),
+    body('username').trim().isLength({min:5}),
+    (req,res)=>{
+        const errors = validationResult(req);
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+                message:"Invalid data",
+            })
+        }
+    res.send(errors)
+})
+
+module.exports= router;
+
+
+them for database we download mongoose:
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i mongoose
+
+added 17 packages, and audited 94 packages in 36s
+
+23 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilitie
+
+made a folder config with db.js
+
+in db.js:
+const mongoose= require('mongoose');
+
+function connectToDB(){
+    mongoose.connect(process.env.MONGO_URI).then(()=>{
+        console.log('connected to DB');
+    })
+}
+
+module.exports=connectToDB;
+
+created a .env to store:
+MONGO_URI=mongodb://0.0.0.0/backend-drive
+
+first we need to install this package:
+C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i dotenv
+
+added 1 package, and audited 95 packages in 6s
+
+24 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+to setup add this to app.js
+const dotenv= require('dotenv');
+
+dotenv.config()
+
+created a .gitignore file:
+.env
+node_modules
+
+
+in file app.js:
+const express =require('express');
+const app = express();
+const dotenv= require('dotenv');
+dotenv.config();
+
+const connectToDB=require('./config/db')
+connectToDB();
+
+const userRouter = require('./routes/user.routes')
+
+app.set('view engine','ejs')
+app.use(express.json())
+app.use(express.urlencoded({extented:true}))
+
+
+app.use('/user', userRouter)
+
+app.listen(3000,()=>{
+    console.log('server is running on port 3000');
+})
+after running conected to db appears.
+
+
+next we create a folder name models.
+
+inside we make a file named:user.model.js:
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    username:{
+        type:String,
+        required:true,
+        trim:true,
+        lowercase:true,
+        unique:true,
+        minlength:[3, "username must be atleast 1 character long "]
+    },
+
+     email:{
+        type:String,
+        required:true,
+        trim:true,
+        lowercase:true,
+        unique:true,
+        minlength:[5, "email must be atleast 5 character long "]
+    },
+      password:{
+        type:String,
+        required:true,
+        trim:true,
+        lowercase:true,
+        unique:true,
+        minlength:[5, "passowrd must be atleast 5 character long "]
+    },
+    
+})
+
+const user= mongoose.model('user', userSchema)
+
+module.exports=user;
+
+then we move to user.routes.js:
+const express = require ('express')
+const {body, validationResult} = require('express-validator');
+const router=  express.Router();
+const userModel= require('../models/user.model')
+
+router.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+router.post('/register',
+    body('email').trim().isEmail().isLength({min:11}),
+    body('password').trim().isLength({min:5}),
+    body('username').trim().isLength({min:5}),
+    async (req,res)=>{
+        const errors = validationResult(req);
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+                message:"Invalid data",
+            })
+
+        }
+        const {email, username, password} =req.body;
+        const newUser=await userModel.create({
+            email,
+            username,
+            password
+        })
+        res.json(newUser)
+})
+
+module.exports= router;
+
+then for storing the password with strong security. we use:
+S C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i bcrypt
+
+added 3 packages, and audited 98 packages in 10s
+
+24 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+ended at 2:41:11
+
