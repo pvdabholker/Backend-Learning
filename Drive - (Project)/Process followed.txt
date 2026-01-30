@@ -426,3 +426,319 @@ found 0 vulnerabilities
 
 ended at 2:41:11
 
+now we are done with register page.
+now we are going for login page.
+
+create a login.ejs in views:
+<!doctype html>
+<html>
+  <head>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-800 h-screen w-screen flex items-center justify-center">
+    
+<form class="w-96" action="/user/login" method="post"> 
+    <div class=" grid gap-6 mb-6 md:grid-cols-2">
+        <div>
+            <label for="first_name" class="block mb-2.5 text-sm font-medium text-heading">UserName name</label>
+            <input type="text" id="user_name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="John" name="username" required />
+        </div>  
+    </div>
+    <div class="mb-6">
+        <label for="password" class="block mb-2.5 text-sm font-medium text-heading">Password</label>
+        <input type="password" id="password" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="•••••••••"name="password"  required />
+    </div> 
+    <button type="submit" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Submit</button>
+</form>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  </body>
+</html>
+
+we install token 
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i jsonwebtoken
+
+added 14 packages, and audited 112 packages in 28s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+we install cokies for routes:
+PS C:\Users\kapil\OneDrive\Desktop\Projects\Backend-Learning\Drive - (Project)> npm i cookie-parser
+
+added 2 packages, and audited 114 packages in 8s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+we update the user.model.js becoz we need to delete few things in password:
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    username:{
+        type:String,
+        required:true,
+        trim:true,
+        lowercase:true,
+        unique:true,
+        minlength:[3, "username must be atleast 1 character long "]
+    },
+
+     email:{
+        type:String,
+        required:true,
+        trim:true,
+        lowercase:true,
+        unique:true,
+        minlength:[5, "email must be atleast 5 character long "]
+    },
+      password:{  
+        type: String,
+        required:true,
+        trim:true,
+        minlength:[5, "passowrd must be atleast 5 character long "]
+    },
+    
+})
+
+const user= mongoose.model('user', userSchema)
+
+module.exports=user;
+
+then in user.routes.js:
+const express = require ('express')
+const {body, validationResult} = require('express-validator');
+const router=  express.Router();
+const userModel= require('../models/user.model')
+const bcrypt =require('bcrypt');
+const jwt = require('jsonwebtoken')
+
+
+router.get('/register', (req,res)=>{
+    res.render('register')
+})
+
+router.post('/register',
+    body('email').trim().isEmail().isLength({min:11}),
+    body('password').trim().isLength({min:5}),
+    body('username').trim().isLength({min:5}),
+    async (req,res)=>{
+        const errors = validationResult(req);
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+                message:"Invalid data",
+            })
+
+        }
+        const {email, username, password} =req.body;
+        const hashPassword = await bcrypt.hash(password,10)
+        const newUser=await userModel.create({
+            email,
+            username,
+            password:hashPassword
+        })
+        res.json(newUser)
+})
+
+router.get('/login',(req,res)=>{
+    res.render('login')
+})
+
+router.post('/login',
+    body('username').trim().isLength({min:3}),
+    body('password').trim().isLength({min:5}),
+    async(req,res)=>{
+
+        const errors =validationResult(req);
+
+
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                error:errors.array(),
+                message:'invalid data'
+            })
+        }
+        const { username , password }= req.body
+        console.log('RAW PASSWORD LENGTH:', password.length);
+
+
+
+        const user=await userModel.findOne({
+            username:username
+        })
+
+        if(!user){
+            return res.status(400).json({
+                message:'username is incorrect'
+            })
+            
+        }
+        
+        const isMatch = await bcrypt.compare(password,user.password)
+
+        if(!isMatch){
+            return res.status(401).json({
+                message:'password is incorrect '
+            })
+        }
+    
+    
+        const token=jwt.sign({
+            userId:user._id,
+            email:user.email,
+            username:user.username
+        },
+        process.env.JWT_SECRET,
+    )
+    res.cookie('token', token)
+    
+    res.send('looged in')
+    }
+)
+module.exports= router;
+
+now try to register and login:
+
+
+next we build the home page
+home.ejs in views folder
+then we create  a index.routes.js in routes
+
+in index.routes:
+const express=require('express')
+
+const router=express.Router()
+
+router.get('/home',(req,res)=>{
+    res.render('home');
+})
+
+module.exports=router
+
+in home.ejs:
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Flowbite CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-gray-100 dark:bg-gray-800 h-screen w-screen">
+
+    <main class="p-6 flex items-start">
+      <!-- Open Popup Button -->
+      <button
+        onclick="showPopUp()"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+      >
+        Upload File
+      </button>
+    </main>
+
+    <!-- POPUP -->
+    <div
+      class="pop hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center"
+    >
+      <div class="bg-white rounded-lg p-6 w-[420px] relative">
+
+        <!-- Close Button -->
+        <button
+          onclick="hidePopUp()"
+          class="absolute top-3 right-3 text-gray-500 hover:text-black"
+        >
+          ✕
+        </button>
+
+        <!-- Upload Form -->
+        <form
+          action="/upload-file"
+          method="post"
+          enctype="multipart/form-data"
+          class="space-y-4"
+        >
+          <label
+            for="dropzone-file"
+            class="flex flex-col items-center justify-center h-52 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50"
+          >
+            <svg
+              class="w-10 h-10 mb-3 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16a4 4 0 010-8 5.5 5.5 0 0110.825 1.5A3.5 3.5 0 0117.5 16H13m-1 4V12m0 0l-2 2m2-2l2 2"
+              />
+            </svg>
+
+            <p class="text-sm text-gray-600">
+              <span class="font-semibold">Click to upload</span> or drag and drop
+            </p>
+            <p class="text-xs text-gray-400">
+              PNG, JPG, PDF (max size: 5MB)
+            </p>
+
+            <input
+              id="dropzone-file"
+              type="file"
+              name="file"
+              class="hidden"
+              required
+            />
+          </label>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded"
+          >
+            Upload File
+          </button>
+        </form>
+        <button 
+        class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 text-xl"
+        onclick="hidePopUp()" >
+         <i class="ri-close-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <!-- Page Script -->
+    <script>
+      function showPopUp() {
+        document.querySelector('.pop').classList.remove('hidden');
+      }
+
+      function hidePopUp() {
+        document.querySelector('.pop').classList.add('hidden');
+      }
+    </script>
+  </body>
+</html>
+
+ended at: 3:13:09

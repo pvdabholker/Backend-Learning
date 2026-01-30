@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Flowbite CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-gray-100 dark:bg-gray-800 h-screen w-screen">
+
+    <main class="p-6 flex items-start">
+      <!-- Open Popup Button -->
+      <button
+        onclick="showPopUp()"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+      >
+        Upload File
+      </button>
+    </main>
+
+    <!-- POPUP -->
+    <div
+      class="pop hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center"
+    >
+      <div class="bg-white rounded-lg p-6 w-[420px] relative">
+
+        <!-- Close Button -->
+        <button
+          onclick="hidePopUp()"
+          class="absolute top-3 right-3 text-gray-500 hover:text-black"
+        >
+          ✕
+        </button>
+
+        <!-- Upload Form -->
+        <form
+          action="/upload-file"
+          method="post"
+          enctype="multipart/form-data"
+          class="space-y-4"
+        >
+          <label
+            for="dropzone-file"
+            class="flex flex-col items-center justify-center h-52 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50"
+          >
+            <svg
+              class="w-10 h-10 mb-3 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16a4 4 0 010-8 5.5 5.5 0 0110.825 1.5A3.5 3.5 0 0117.5 16H13m-1 4V12m0 0l-2 2m2-2l2 2"
+              />
+            </svg>
+
+            <p class="text-sm text-gray-600">
+              <span class="font-semibold">Click to upload</span> or drag and drop
+            </p>
+            <p class="text-xs text-gray-400">
+              PNG, JPG, PDF (max size: 5MB)
+            </p>
+
+            <input
+              id="dropzone-file"
+              type="file"
+              name="file"
+              class="hidden"
+              required
+            />
+          </label>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded"
+          >
+            Upload File
+          </button>
+        </form>
+        <button 
+        class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 text-xl"
+        onclick="hidePopUp()" >
+         <i class="ri-close-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <!-- Page Script -->
+    <script>
+      function showPopUp() {
+        document.querySelector('.pop').classList.remove('hidden');
+      }
+
+      function hidePopUp() {
+        document.querySelector('.pop').classList.add('hidden');
+      }
+    </script>
+  </body>
+</html>

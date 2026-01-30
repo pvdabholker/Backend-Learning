@@ -19,11 +19,9 @@ const userSchema = new mongoose.Schema({
         minlength:[5, "email must be atleast 5 character long "]
     },
       password:{
-        type:String,
+        type: String,
         required:true,
         trim:true,
-        lowercase:true,
-        unique:true,
         minlength:[5, "passowrd must be atleast 5 character long "]
     },
     
